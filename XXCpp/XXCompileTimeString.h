@@ -11,9 +11,9 @@ namespace XX
    template <size_t N>
    struct CompileTimeString
    {
-      constexpr CompileTimeString(const char (&str)[N]);
       char value[N];
 
+      constexpr CompileTimeString(const char (&str)[N]);
       std::string text() const;
    };
 } // namespace XX
