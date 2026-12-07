@@ -36,7 +36,7 @@ XX::CursorTools::Override::Override(const QCursor& cursor)
 
 #ifdef Q_OS_LINUX
    // wayland fix
-   // only the outermost BusyCursor needs to wait, nested ones are already visible
+   // only the outermost Override needs to wait, nested ones are already visible
    const bool outermost = (nullptr == QGuiApplication::overrideCursor());
    static const bool needsWait = QGuiApplication::platformName().startsWith("wayland");
    if (!outermost || !needsWait)
