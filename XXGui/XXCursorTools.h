@@ -16,12 +16,22 @@ namespace XX
       class BusyCursor;
    };
 
+   /**
+    * RAII class to temporarily override the cursor.
+    * The cursor will be restored when this object is destroyed.
+    */
+
    class XXGUI_DECLSPEC CursorTools::Override
    {
    public:
       Override(const QCursor& cursor);
       virtual ~Override();
    };
+
+   /**
+    * RAII class to temporarily set the cursor to a busy state.
+    * The cursor will be restored when this object is destroyed.
+    */
 
    class XXGUI_DECLSPEC CursorTools::BusyCursor : public CursorTools::Override
    {
