@@ -32,9 +32,23 @@ QCursor XX::CursorTools::createSvgCursor(const QString& resourcePath, const QSiz
 
 XX::CursorTools::Override::Override(const QCursor& cursor)
 {
-#ifdef Q_OS_LINUX // wayland fix
-#else
    QGuiApplication::setOverrideCursor(cursor);
+
+#ifdef Q_OS_LINUX
+   // wayland fix
+   // only the outermost BusyCursor needs to wait, nested ones are already visible
+   const bool outermost = (nullptr == QGuiApplication::overrideCursor());
+   static const bool needsWait = QGuiApplication::platformName().startsWith("wayland");
+   if (!outermost || !needsWait)
+      return;
+
+   // Let the event loop really wait for a short moment (no user input), so the
+   // window system can process the cursor change before the caller blocks the
+   // GUI thread. processEvents() alone returns immediately, which is too early
+   QEventLoop loop;
+   QTimer::singleShot(50, &loop, &QEventLoop::quit);
+   loop.exec(QEventLoop::ExcludeUserInputEvents);
+#else
    QGuiApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
 #endif
 }
