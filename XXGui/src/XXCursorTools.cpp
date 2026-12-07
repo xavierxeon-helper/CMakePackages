@@ -29,3 +29,22 @@ QCursor XX::CursorTools::createSvgCursor(const QString& resourcePath, const QSiz
 
    return QCursor(pixmap, hotspot.x(), hotspot.y());
 }
+
+XX::CursorTools::Override::Override(const QCursor& cursor)
+{
+#ifdef Q_OS_LINUX // wayland fix
+#else
+   QGuiApplication::setOverrideCursor(cursor);
+   QGuiApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+#endif
+}
+
+XX::CursorTools::Override::~Override()
+{
+   QGuiApplication::restoreOverrideCursor();
+}
+
+XX::CursorTools::BusyCursor::BusyCursor()
+   : CursorTools::Override(QCursor(Qt::BusyCursor))
+{
+}
