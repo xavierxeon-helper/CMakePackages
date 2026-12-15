@@ -26,7 +26,12 @@ function(add_resource_dir SUBPATH)
    endif()
 
    if(NOT RESOURCE_ARG_PREFIX)
-      set(RESOURCE_ARG_PREFIX "/")
+      set(RESOURCE_ARG_PREFIX "${SUBPATH}")
+   endif()
+
+   # allow PREFIX "Common" as well as "/Common"
+   if(NOT RESOURCE_ARG_PREFIX MATCHES "^/")
+      string(PREPEND RESOURCE_ARG_PREFIX "/")
    endif()
 
    if(NOT RESOURCE_ARG_FILTERS)
@@ -49,10 +54,11 @@ function(add_resource_dir SUBPATH)
 
    qt_add_resources(${PROJECT_NAME} ${RESOURCE_ARG_RCNAME}
       PREFIX ${RESOURCE_ARG_PREFIX}
+      BASE "${CMAKE_CURRENT_SOURCE_DIR}/${SUBPATH}"
       FILES ${RESOURCE_FILES}
    )
 
-   message(STATUS "RESOURCE_FILES for ${PROJECT_NAME} found @ ${SUBPATH} = ${RESOURCE_FILES}")
+   message(STATUS "RESOURCE_FILES for ${PROJECT_NAME} called ${RESOURCE_ARG_RCNAME} found @ ${SUBPATH} -> qrc:${RESOURCE_ARG_PREFIX} = ${RESOURCE_FILES}")
 endfunction()
 
 # qml source
