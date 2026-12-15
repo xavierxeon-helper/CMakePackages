@@ -5,6 +5,10 @@
 #include <QSortFilterProxyModel>
 #include <QStandardItemModel>
 
+#ifdef Q_OS_MACOS
+#include <QStyleFactory>
+#endif
+
 XX::Managed::TreeView::TreeView(QWidget* parent)
    : QTreeView(parent)
    , selectConnetion()
@@ -14,6 +18,10 @@ XX::Managed::TreeView::TreeView(QWidget* parent)
 {
    setContextMenuPolicy(Qt::CustomContextMenu);
    connect(this, &QTreeView::customContextMenuRequested, this, &TreeView::contextMenuRequested);
+
+#ifdef Q_OS_MACOS
+   setStyle(QStyleFactory::create("Fusion"));
+#endif
 }
 
 void XX::Managed::TreeView::setModel(QAbstractItemModel* model)
