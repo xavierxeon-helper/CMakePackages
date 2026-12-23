@@ -24,6 +24,7 @@ namespace XX
       bool hasEntry(const QString& key) const;
       void setValue(const QString& key, const QVariant& value);
       QVariant value(const QString& key, const QVariant& defaultValue = QVariant()) const;
+      QVariant valueOrCreate(const QString& key, const QVariant& defaultValue);
       void clearValue(const QString& key);
 
       void setJsonValue(const QString& key, const QJsonValue& value);

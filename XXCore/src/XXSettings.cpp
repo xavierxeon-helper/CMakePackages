@@ -132,6 +132,14 @@ QVariant XX::Settings::value(const QString& key, const QVariant& defaultValue) c
    return QVariant();
 }
 
+QVariant XX::Settings::valueOrCreate(const QString& key, const QVariant& defaultValue)
+{
+   if (!hasEntry(key) && !defaultValue.isNull())
+      setValue(key, defaultValue);
+
+   return value(key, defaultValue);
+}
+
 void XX::Settings::clearValue(const QString& key)
 {
    const PathKey pathKey = compilePathKey(key);
