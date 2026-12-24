@@ -15,6 +15,7 @@ namespace XX
       struct XXNETWORK_DECLSPEC Tools
       {
          static bool isInSubnet(const QString& ipAddress, int netmask = 24);
+         static bool wakeDevice(const QString& macAddress);
       };
    } // namespace Network
 } // namespace XX
