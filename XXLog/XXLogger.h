@@ -2,6 +2,7 @@
 #define XXLoggerH
 
 #include "XXLogExportDef.h"
+#include <QObject>
 
 #include <QColor>
 #include <QDateTime>
@@ -12,43 +13,31 @@ namespace XX
    //! @brief provide streams for logging
    //! @ingroup XXLog
 
-   namespace Logger
+   class XXLOG_DECLSPEC Logger
    {
-      XXLOG_DECLSPEC QTextStream stream(const Qt::GlobalColor& color = Qt::black);
+      Q_GADGET
 
-      class XXLOG_DECLSPEC Target
+   public:
+      enum class Type
       {
-      public:
-         class StreamProxy;
-
-      public:
-         Target(int stackSize);
-         ~Target();
-
-      protected:
-         struct Entry
-         {
-            QDateTime timeStamp;
-            QString text;
-            QColor color;
-
-            using Buffer = QList<Entry>;
-         };
-
-      protected:
-         virtual void update(const Entry::Buffer& buffer) = 0;
-         void clear();
-
-      private:
-         void print(const QString& text, const QColor& color);
-
-      private:
-         static Target* master;
-         QList<Target*> others;
-         int stackSize;
-         Entry::Buffer buffer;
+         Warning = 0,
+         Attention,
+         Debug,
+         Info,
       };
-   } // namespace Logger
+      Q_ENUM(Type)
+
+      class Target;
+      class Document;
+
+   public:
+      static void warning(const QString& message);
+      static void attention(const QString& message);
+      static void debug(const QString& message);
+      static void info(const QString& message);
+
+   }; // namespace Logger
+
 } // namespace XX
 
 #endif // NOT XXLoggerH

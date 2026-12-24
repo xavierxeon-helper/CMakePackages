@@ -2,7 +2,7 @@
 #define XXLoggerLabelH
 
 #include "XXWidgetsExportDef.h"
-#include <XXLogger.h>
+#include <XXLoggerTarget.h>
 #include <QLabel>
 
 #include <QDateTime>

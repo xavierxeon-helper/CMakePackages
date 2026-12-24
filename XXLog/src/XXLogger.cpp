@@ -1,111 +1,23 @@
 #include "XXLogger.h"
 
-#include <QIODevice>
+#include "XXLoggerDocument.h"
 
-// proxy
-
-class XX::Logger::Target::StreamProxy : public QIODevice
+void XX::Logger::warning(const QString& message)
 {
-public:
-   StreamProxy(const QColor& color);
-
-private:
-   qint64 readData(char* data, qint64 maxSize) override;
-   qint64 writeData(const char* data, qint64 maxSize) override;
-
-private:
-   const QColor color;
-};
-
-XX::Logger::Target::StreamProxy::StreamProxy(const QColor& color)
-   : QIODevice()
-   , color(color)
-{
-   open(QIODevice::WriteOnly);
+   Document::showMessage(Type::Warning, message);
 }
 
-qint64 XX::Logger::Target::StreamProxy::readData(char* data, qint64 maxSize)
+void XX::Logger::attention(const QString& message)
 {
-   Q_UNUSED(data)
-   Q_UNUSED(maxSize)
-
-   return 0;
+   Document::showMessage(Type::Attention, message);
 }
 
-qint64 XX::Logger::Target::StreamProxy::writeData(const char* data, qint64 maxSize)
+void XX::Logger::debug(const QString& message)
 {
-   if (!master)
-      return maxSize;
-
-   const QString text = QString::fromUtf8(data);
-   master->print(text, color);
-
-   return maxSize;
+   Document::showMessage(Type::Debug, message);
 }
 
-// stream
-
-QTextStream XX::Logger::stream(const Qt::GlobalColor& color)
+void XX::Logger::info(const QString& message)
 {
-   using ProxyMap = QMap<Qt::GlobalColor, Target::StreamProxy*>;
-   static ProxyMap proxyMap;
-   if (!proxyMap.contains(color))
-   {
-      Target::StreamProxy* proxy = new Target::StreamProxy(QColor(color));
-      proxyMap.insert(color, proxy);
-   }
-
-   Target::StreamProxy* proxy = proxyMap.value(color);
-   return QTextStream(proxy);
-}
-
-// target
-
-XX::Logger::Target* XX::Logger::Target::master = nullptr;
-
-XX::Logger::Target::Target(int stackSize)
-   : others()
-   , stackSize(stackSize)
-   , buffer()
-{
-   if (master)
-      master->others.append(this);
-   else
-      master = this;
-}
-
-XX::Logger::Target::~Target()
-{
-   if (master == this)
-   {
-      if (master->others.isEmpty())
-         master = nullptr;
-      else
-         master = master->others.takeFirst();
-   }
-   else
-   {
-      master->others.removeAll(this);
-   }
-}
-
-void XX::Logger::Target::clear()
-{
-   master->buffer.clear();
-
-   update(buffer);
-   for (Target* target : others)
-      target->update(buffer);
-}
-
-void XX::Logger::Target::print(const QString& text, const QColor& color)
-{
-   buffer.append({QDateTime::currentDateTime(), text, color});
-
-   while (buffer.size() > stackSize)
-      buffer.removeFirst();
-
-   update(buffer);
-   for (Target* target : others)
-      target->update(buffer);
+   Document::showMessage(Type::Info, message);
 }
