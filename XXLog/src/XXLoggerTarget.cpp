@@ -1,5 +1,4 @@
-#include "XXLoggerTarget.h"
-
+#include "private/XXLoggerTarget.h"
 
 XX::Logger::Target* XX::Logger::Target::master = nullptr;
 

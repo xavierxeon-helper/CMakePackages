@@ -1,7 +1,7 @@
 #include "XXLogger.h"
 
 #include "XXLoggerDocument.h"
-#include "XXLoggerTargetStreamProxy.h"
+#include "private/XXLoggerTargetStreamProxy.h"
 
 void XX::Logger::warning(const QString& message)
 {
