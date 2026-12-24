@@ -36,6 +36,8 @@ namespace XX
       static void debug(const QString& message);
       static void info(const QString& message);
 
+      static QTextStream stream(const Qt::GlobalColor& color = Qt::black); // implemented in XXLoggerTarget.cpp
+
    }; // namespace Logger
 
 } // namespace XX

@@ -39,8 +39,6 @@ namespace XX
       Entry::Buffer buffer;
    };
 
-   XXLOG_DECLSPEC QTextStream stream(const Qt::GlobalColor& color = Qt::black);
-
 } // namespace XX
 
 #endif // NOT XXLoggerTargetH

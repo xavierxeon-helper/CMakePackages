@@ -45,7 +45,7 @@ qint64 XX::Logger::Target::StreamProxy::writeData(const char* data, qint64 maxSi
 
 // stream
 
-QTextStream XX::stream(const Qt::GlobalColor& color)
+QTextStream XX::Logger::stream(const Qt::GlobalColor& color)
 {
    using ProxyMap = QMap<Qt::GlobalColor, Logger::Target::StreamProxy*>;
    static ProxyMap proxyMap;
