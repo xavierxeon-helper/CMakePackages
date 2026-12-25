@@ -2,7 +2,7 @@
 #define XXLoggerModelH
 
 #include "XXGuiExportDef.h"
-#include <XXLoggerTarget.h>
+#include "private/XXLoggerTarget.h"
 #include <QStandardItemModel>
 
 namespace XX
