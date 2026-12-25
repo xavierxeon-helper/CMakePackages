@@ -3,7 +3,7 @@
 #include <QGuiApplication>
 #include <QStyleHints>
 
-#include <XXSettings.h>
+#include <XXSettingsApplication.h>
 
 QSize XX::DeviceTools::getSize(const DeviceIdentifier& deviceId)
 {
@@ -55,7 +55,7 @@ void XX::DeviceTools::forceDisplayMode(bool light)
 
 void XX::DeviceTools::restorePostions(QWindow* window, const QString& settingsGroup)
 {
-   XX::Settings settings;
+   XX::AppSettings settings;
    const int x = settings.value(settingsGroup + "/x", window->x()).toInt();
    const int y = settings.value(settingsGroup + "/y", window->y()).toInt();
    window->setPosition(x, y);
@@ -63,7 +63,7 @@ void XX::DeviceTools::restorePostions(QWindow* window, const QString& settingsGr
 
 void XX::DeviceTools::savePostions(QWindow* window, const QString& settingsGroup)
 {
-   XX::Settings settings;
+   XX::AppSettings settings;
    settings.setValue(settingsGroup + "/x", window->x());
    settings.setValue(settingsGroup + "/y", window->y());
 }

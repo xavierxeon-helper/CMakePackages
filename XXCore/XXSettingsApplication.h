@@ -29,6 +29,8 @@ namespace XX
          static bool modified;
       };
    } // namespace Settings
+
+   using AppSettings = Settings::Application;
 } // namespace XX
 
 #endif // NOT XXSettingsApplicationH

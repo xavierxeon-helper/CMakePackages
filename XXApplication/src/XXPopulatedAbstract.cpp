@@ -4,8 +4,6 @@
 #include <QLabel>
 #include <QMenu>
 
-#include <XXSettings.h>
-
 #include "XXPopulatedMenuBar.h"
 #include "XXPopulatedToolBar.h"
 

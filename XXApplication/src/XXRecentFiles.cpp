@@ -2,7 +2,7 @@
 
 #include <QFileInfo>
 
-#include <XXSettings.h>
+#include <XXSettingsApplication.h>
 
 XX::RecentFiles::RecentFiles(QWidget* parent, const QString& settingsKey, const QString& menuObjectName)
    : settingsKey(settingsKey)
@@ -11,7 +11,7 @@ XX::RecentFiles::RecentFiles(QWidget* parent, const QString& settingsKey, const 
    , fileNameList()
    , menu(nullptr)
 {
-   XX::Settings settings;
+   XX::AppSettings settings;
    fileNameList = settings.value(settingsKey).toStringList();
 
    menu = new QMenu(parent);
@@ -34,7 +34,7 @@ void XX::RecentFiles::clear()
 {
    fileNameList.clear();
 
-   XX::Settings settings;
+   XX::AppSettings settings;
    settings.setValue(settingsKey, fileNameList);
 }
 
@@ -48,7 +48,7 @@ void XX::RecentFiles::add(const QString& fileName)
    while (fileNameList.size() > maxEntries)
       fileNameList.takeFirst();
 
-   XX::Settings settings;
+   XX::AppSettings settings;
    settings.setValue(settingsKey, fileNameList);
 }
 

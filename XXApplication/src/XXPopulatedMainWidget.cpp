@@ -3,7 +3,7 @@
 #include <QCloseEvent>
 #include <QMenu>
 
-#include <XXSettings.h>
+#include <XXSettingsApplication.h>
 
 XX::Populated::MainWidget::MainWidget()
    : QWidget(nullptr)
@@ -20,13 +20,13 @@ XX::Populated::MainWidget::MainWidget()
 
 void XX::Populated::MainWidget::loadSettings()
 {
-   XX::Settings settings;
+   XX::AppSettings settings;
    restoreGeometry(settings.value("MainWidget/Geometry").toByteArray());
 }
 
 void XX::Populated::MainWidget::closeEvent(QCloseEvent* ce)
 {
-   XX::Settings settings;
+   XX::AppSettings settings;
    settings.setValue("MainWidget/Geometry", saveGeometry());
 
    ce->accept();

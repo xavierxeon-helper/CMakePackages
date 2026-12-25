@@ -6,7 +6,7 @@
 #include <QMenu>
 #include <QMenuBar>
 
-#include <XXSettings.h>
+#include <XXSettingsApplication.h>
 
 XX::Populated::MainWindow::MainWindow()
    : QMainWindow(nullptr)
@@ -17,7 +17,7 @@ XX::Populated::MainWindow::MainWindow()
    MenuCreationFunction menuCreationFunction = std::bind(&Populated::MainWindow::findOrCreateMenu, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3);
    setFunctions(toolBarCreationFunction, menuCreationFunction);
 
-   XX::Settings settings;
+   XX::AppSettings settings;
    restoreGeometry(settings.value("MainWindow/Geometry").toByteArray());
    restoreState(settings.value("MainWindow/State").toByteArray());
 }
@@ -51,7 +51,7 @@ QMenu* XX::Populated::MainWindow::createPopupMenu()
 
 void XX::Populated::MainWindow::saveWindowSettings()
 {
-   XX::Settings settings;
+   XX::AppSettings settings;
    settings.setValue("MainWindow/Geometry", saveGeometry());
    settings.setValue("MainWindow/State", saveState());
 }
