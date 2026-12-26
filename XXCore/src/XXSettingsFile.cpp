@@ -1,6 +1,20 @@
 #include "XXSettingsFile.h"
 
 XX::Settings::File::File()
+   : Abstract()
 {
 }
 
+XX::Settings::File::File(const QString& fileName)
+   : File()
+{
+   load(fileName);
+}
+
+void XX::Settings::File::load(const QString& fileName)
+{
+}
+
+void XX::Settings::File::save(const QString& fileName)
+{
+}
