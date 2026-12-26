@@ -15,8 +15,8 @@ namespace XX
          File(const QString& fileName);
 
       public:
-         void load(const QString& fileName);
-         void save(const QString& fileName);
+         virtual void load(const QString& fileName);
+         virtual void save(const QString& fileName);
       };
    } // namespace Settings
 

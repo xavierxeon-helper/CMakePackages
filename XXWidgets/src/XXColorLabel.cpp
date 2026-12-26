@@ -53,6 +53,7 @@ void XX::ColorLabel::updatePreview()
    const QSize targetSize = (QSizeF(contentsRect().size()) * dpr).toSize();
 
    QPixmap pixmap(targetSize);
+   pixmap.setDevicePixelRatio(dpr);
    pixmap.fill(color);
 
    setPixmap(pixmap);
